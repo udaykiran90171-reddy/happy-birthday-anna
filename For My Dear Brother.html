@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Dear Brother</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="A dark-purple glassmorphism surprise website from a sister to her brother, with a welcome screen, photo and video memory cards, a scrolling timeline, a letter, fun challenge buttons, a hidden gift reveal and a final thank-you screen with floating hearts.">
+<style>
+:root{--bg1:#0d0515;--bg2:#1a0a2e;--pink:#ff6fb5;--purple:#a855f7;--glass:rgba(255,255,255,0.07);--border:rgba(255,255,255,0.15);--text:#f3e8ff;color-scheme:dark;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:'Georgia',serif;background:linear-gradient(135deg,var(--bg1),var(--bg2) 60%,#2b0a3d);color:var(--text);overflow-x:hidden;min-height:100%;position:relative;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+.section{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;}
+.section.active{display:flex;animation:fadein 1s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+h1{font-size:clamp(1.8rem,5vw,3rem);background:linear-gradient(90deg,var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(168,85,247,0.4);margin-bottom:14px;}
+p.sub{font-size:1.1rem;opacity:.85;max-width:560px;margin-bottom:28px;}
+button.cta{background:linear-gradient(90deg,var(--purple),var(--pink));border:none;color:#fff;font-size:1.05rem;padding:14px 32px;border-radius:40px;cursor:pointer;box-shadow:0 0 25px rgba(168,85,247,0.5);transition:transform .2s;}
+button.cta:hover{transform:scale(1.07);}
+.nav-row{display:flex;gap:16px;margin-top:30px;flex-wrap:wrap;justify-content:center;}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.heart{position:absolute;bottom:-10%;font-size:1.4rem;opacity:.7;animation:rise linear infinite;}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0;}}
+.typed{font-size:1.2rem;max-width:620px;min-height:120px;line-height:1.6;}
+.cursor{display:inline-block;width:2px;background:var(--pink);margin-left:2px;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:900px;width:100%;}
+.card{background:var(--glass);border:1px solid var(--border);backdrop-filter:blur(10px);border-radius:16px;padding:14px;cursor:pointer;transition:transform .25s;}
+.card:hover{transform:translateY(-6px) scale(1.03);}
+.ph{width:100%;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(135deg,#5b2a86,#d1498c);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:8px;object-fit:cover;}
+.ph.video{aspect-ratio:16/9;}
+.caption{font-size:.9rem;opacity:.9;}
+.lightbox{position:fixed;inset:0;background:rgba(5,0,15,0.92);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;}
+.lightbox.open{display:flex;}
+.lightbox .ph{width:min(80vw,420px);aspect-ratio:1/1;font-size:3rem;}
+.lightbox .ph.video{aspect-ratio:16/9;width:min(90vw,640px);}
+.close-x{position:absolute;top:24px;right:28px;font-size:2rem;cursor:pointer;color:#fff;}
+.timeline{max-width:650px;width:100%;text-align:left;}
+.tl-item{background:var(--glass);border-left:3px solid var(--pink);padding:14px 18px;border-radius:0 12px 12px 0;margin-bottom:16px;}
+.tl-item h3{color:var(--pink);font-size:1.05rem;margin-bottom:4px;}
+.letter{background:var(--glass);border:1px solid var(--border);border-radius:18px;padding:34px;max-width:600px;text-align:left;line-height:1.75;font-size:1.02rem;white-space:pre-line;}
+.challenge-btn{background:var(--glass);border:1px solid var(--border);color:var(--text);padding:12px 20px;border-radius:30px;cursor:pointer;font-size:.95rem;}
+.answer{margin-top:18px;font-size:1.1rem;color:var(--pink);min-height:28px;}
+.giftbox{font-size:5rem;cursor:pointer;transition:transform .2s;}
+.giftbox:hover{transform:scale(1.1) rotate(-4deg);}
+.music-toggle{position:fixed;bottom:20px;right:20px;background:var(--glass);border:1px solid var(--border);color:#fff;border-radius:50%;width:48px;height:48px;font-size:1.3rem;cursor:pointer;z-index:40;}
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--purple));z-index:40;transition:width .4s;}
+@media (max-width:480px){.letter{padding:22px;font-size:.95rem;}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="progress" id="progress" style="width:10%"></div>
+<button class="music-toggle" id="musicBtn" title="Music">🔈</button>
+
+<section class="section active" data-i="1">
+  <h1>Hey My Dear Brother! ❤️</h1>
+  <p class="sub">Someone who loves you more than you know has a surprise for you...</p>
+  <button class="cta" onclick="go(2)">Open Your Surprise 🎁</button>
+</section>
+
+<section class="section" data-i="2">
+  <h1>To My Forever Hero, My Brother!</h1>
+  <div class="typed" id="typed"></div>
+  <div class="nav-row"><button class="cta" onclick="go(3)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="3">
+  <h1>📸 Our Photo Memories</h1>
+  <p class="sub">Tap a card to open it up</p>
+  <div class="grid" id="photoGrid"></div>
+  <div class="nav-row"><button class="cta" onclick="go(4)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="4">
+  <h1>🎬 Our Video Memories</h1>
+  <p class="sub">Tap play to relive the moment</p>
+  <div class="grid" id="videoGrid"></div>
+  <div class="nav-row"><button class="cta" onclick="go(5)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="5">
+  <h1>🫂 Our Journey Together</h1>
+  <div class="timeline" id="timeline"></div>
+  <div class="nav-row"><button class="cta" onclick="go(6)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="6">
+  <h1>💌 A Letter From Your Sister</h1>
+  <div class="letter">Dear Brother,
+
+I don't know how to explain how special you are to me. We fight over silly things, tease each other, and sometimes annoy each other, but at the end of every day, you are one of the most important people in my life.
+
+Thank you for always being there for me. Thank you for every smile, every memory, every little fight, and every moment we shared.
+
+I may not say it every day, but I am so lucky to have you as my brother.
+
+No matter where college or life takes us, you will always be my favorite person and my forever protector.
+
+Love you so much! ❤️
+Forever your sister. 🫂</div>
+  <div class="nav-row"><button class="cta" onclick="go(7)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="7">
+  <h1>😂 Brother-Sister Challenge</h1>
+  <div class="nav-row">
+    <button class="challenge-btn" onclick="answer(this)" data-a="Obviously me 😏">Who Fights More?</button>
+    <button class="challenge-btn" onclick="answer(this)" data-a="100% you, don't even ask 😜">Who Is More Naughty?</button>
+    <button class="challenge-btn" onclick="answer(this)" data-a="Me. Always has been. ❤️">Who Loves More?</button>
+    <button class="challenge-btn" onclick="answer(this)" data-a="We both know it's me 😄">Who Is Mom's Favourite?</button>
+  </div>
+  <div class="answer" id="answerBox"></div>
+  <div class="nav-row"><button class="cta" onclick="go(8)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="8">
+  <h1>🎀 One Last Surprise</h1>
+  <p class="sub">Are you ready for it?</p>
+  <div class="giftbox" id="gift" onclick="openGift()">🎁</div>
+  <div id="giftMsg" style="margin-top:24px;font-size:1.2rem;display:none;max-width:480px;">No Matter What Happens, You'll Always Be My Favourite Brother! ❤️</div>
+  <div class="nav-row" id="giftNav" style="display:none;"><button class="cta" onclick="go(9)">Next ➜</button></div>
+</section>
+
+<section class="section" data-i="9">
+  <h1>Thank You For Being My Brother!</h1>
+  <p class="sub">Life gave me many beautiful gifts, but having you as my brother is one of the best.</p>
+  <p class="sub" style="font-weight:bold;color:var(--pink);">Love You Forever! ❤️</p>
+  <button class="cta" onclick="go(1)">Replay 🔁</button>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="close-x" onclick="closeLightbox()">✕</span>
+  <div id="lightboxContent"></div>
+  <div class="nav-row" id="lightboxNav"></div>
+</div>
+
+<script>
+const total = 9;
+function go(i){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.section[data-i="${i}"]`).classList.add('active');
+  document.getElementById('progress').style.width = (i/total*100)+'%';
+  window.scrollTo(0,0);
+}
+
+// floating hearts background
+const heartsEl = document.getElementById('hearts');
+for(let i=0;i<22;i++){
+  const h = document.createElement('div');
+  h.className='heart';
+  h.textContent = ['❤️','💜','✨','💫'][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100+'%';
+  h.style.animationDuration = (6+Math.random()*8)+'s';
+  h.style.animationDelay = (Math.random()*8)+'s';
+  h.style.fontSize = (1+Math.random()*1.4)+'rem';
+  heartsEl.appendChild(h);
+}
+
+// typing animation
+const msg = "College life with you has meant canteen breaks, shared notes, late-night talks, silly fights, and a thousand inside jokes. You've been my constant support, my loudest critic, and my safest place. No matter where life takes us after college, you'll always be my hero. 💜";
+let ti=0;
+const typedEl = document.getElementById('typed');
+function typeMsg(){
+  if(ti<=msg.length){
+    typedEl.innerHTML = msg.slice(0,ti)+'<span class="cursor">&nbsp;</span>';
+    ti++;
+    setTimeout(typeMsg,28);
+  }
+}
+typeMsg();
+
+// photo gallery
+const photos = [
+  {src:"assets/photos/image1.jpg", cap:"college moments"},
+  {src:"assets/photos/image2.jpg", cap:"temple"},
+  {src:"assets/photos/image3.jpg", cap:"ride"},
+  {src:"assets/photos/image4.jpg", cap:"beach"},
+  {src:"assets/photos/image5.jpg", cap:"meet"},
+  {src:"assets/photos/image6.jpg", cap:"funny call"}
+];
+const photoGrid = document.getElementById('photoGrid');
+photos.forEach((photo,idx)=>{
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `<img class="ph" src="${photo.src}" alt="${photo.cap}"><div class="caption">${photo.cap}</div>`;
+  c.onclick = ()=>openLightbox('photo',idx);
+  photoGrid.appendChild(c);
+});
+
+// video gallery
+const videos = [
+  {src:"assets/videos/video1.mp4", cap:"The Best Days Togethe"},
+  {src:"assets/videos/video2.mp4", cap:"College Memes 😂"},
+  {src:"assets/videos/video3.mp4", cap:"Our Crazy Moments 😂"},
+  {src:"assets/videos/video4.mp4", cap:"HERO"}
+];
+const videoGrid = document.getElementById('videoGrid');
+videos.forEach((video,idx)=>{
+  const c = document.createElement('div');
+  c.className='card';
+  c.innerHTML = `<video class="ph video" src="${video.src}" controls preload="metadata"></video><div class="caption">${video.cap}</div>`;
+  c.onclick = ()=>openLightbox('video',idx);
+  videoGrid.appendChild(c);
+});
+
+function openLightbox(type,idx){
+  const data = type==='photo'?photos:videos;
+  const box = document.getElementById('lightbox');
+  const content = document.getElementById('lightboxContent');
+  const item = data[idx];
+  const media = type==='photo'
+    ? `<img class="ph" src="${item.src}" alt="${item.cap}">`
+    : `<video class="ph video" src="${item.src}" controls autoplay></video>`;
+  content.innerHTML = `${media}<p style="margin-top:10px;font-size:1.1rem;">${item.cap}</p>`;
+  const nav = document.getElementById('lightboxNav');
+  nav.innerHTML = '';
+  const prev = document.createElement('button'); prev.className='challenge-btn'; prev.textContent='⟵ Prev';
+  prev.onclick = ()=>openLightbox(type,(idx-1+data.length)%data.length);
+  const next = document.createElement('button'); next.className='challenge-btn'; next.textContent='Next ⟶';
+  next.onclick = ()=>openLightbox(type,(idx+1)%data.length);
+  nav.appendChild(prev); nav.appendChild(next);
+  box.classList.add('open');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+
+// timeline
+const stages = [
+  ["Our College Days","Canteen chats, shared notes, and endless campus adventures."],
+  ["Campus Memories","Walking across campus together and covering for each other's mischief."],
+  ["Our Funny Fights","Over assignments, the last snack, and who's mom's favourite."],
+  ["College Adventures","Trips, festivals, and late-night talks that became our favorite memories."],
+  ["Today's Beautiful Bond","Different schedules, same heart - still each other's go-to person."],
+  ["Forever Brother and Sister","No distance or time will ever change what we are to each other."]
+];
+const tlEl = document.getElementById('timeline');
+stages.forEach(([t,d])=>{
+  const item = document.createElement('div');
+  item.className='tl-item';
+  item.innerHTML = `<h3>${t}</h3><p>${d}</p>`;
+  tlEl.appendChild(item);
+});
+
+function answer(btn){
+  document.getElementById('answerBox').textContent = btn.dataset.a;
+}
+
+function openGift(){
+  document.getElementById('gift').style.display='none';
+  document.getElementById('giftMsg').style.display='block';
+  document.getElementById('giftNav').style.display='flex';
+  for(let i=0;i<30;i++){
+    const h = document.createElement('div');
+    h.className='heart';
+    h.textContent='❤️';
+    h.style.left = Math.random()*100+'%';
+    h.style.bottom = '0%';
+    h.style.animationDuration = (3+Math.random()*3)+'s';
+    h.style.fontSize = (1+Math.random()*1.5)+'rem';
+    heartsEl.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+
+// music toggle (silent placeholder - add a real track in assets/music to enable)
+let playing=false;
+const musicBtn = document.getElementById('musicBtn');
+musicBtn.onclick = ()=>{
+  playing=!playing;
+  musicBtn.textContent = playing?'🔊':'🔈';
+};
+</script>
+</body>
+</html>
